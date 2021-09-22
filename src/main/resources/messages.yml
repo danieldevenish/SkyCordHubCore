@@ -1,0 +1,6 @@
+join-message:
+  - "&aWelcome to SkyCord!"
+  - "&cThis is a double line message"
+
+
+join-location-set: "&aYour join location has beeen set"

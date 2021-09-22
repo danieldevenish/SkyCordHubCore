@@ -1,0 +1,7 @@
+armors:
+  1:
+    permission: "armor.owner"
+    color: "RED"
+  2:
+    permission: "armor.admin"
+    color: "BLUE"

@@ -1,0 +1,48 @@
+join-location:
+  enabled: true
+  location:
+    world: "world"
+    x: 0
+    y: 75
+    z: 0
+    yaw: 0
+    pitch: 0
+scoreboard:
+  title: "&dAwsome scoreboard title!"
+  lines:
+    - "&bLine 1"
+    - ""
+    - "&cThis is line 2"
+    - "&cThis is line 2"
+    - ""
+    - "You can have repeating lines!"
+
+# If true, it is canceled. (vice verca)
+protection:
+  entity-damage: true
+  break-blocks: true
+  explosions: true
+  item-drop: true
+  item-pickup: true
+  monster-spawn: true
+  chat-use: false
+  weather-change: true
+  hungry: true
+
+compass-slot: 5
+compass-menu:
+  rows: 4
+  title: "&0Server Navigation"
+  items:
+    item-1:
+      name: "&4&lSkyblock"
+      material: "GRASS"
+      durability: 0
+      slot: 14
+      amount: 1
+      command:
+        #Put command without /
+        execute: "joinqueue Skyblock"
+      lore:
+        - "&cYour lore"
+        - "&bgoes here!"

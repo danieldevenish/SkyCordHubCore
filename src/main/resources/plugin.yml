@@ -1,0 +1,7 @@
+name: SkyCordHubCore
+version: '${project.version}'
+main: wtf.nucker.skycordhubcore.HubCore
+prefix: HubCore
+authors: [ Nucker ]
+description: Custom HubCore for Skycord
+website: nucker.me
