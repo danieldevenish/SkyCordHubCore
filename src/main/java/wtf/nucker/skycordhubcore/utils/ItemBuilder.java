@@ -18,11 +18,12 @@ import java.util.List;
  */
 public class ItemBuilder {
 
-    private ItemStack item;
+    private final ItemStack item;
     private final ItemMeta meta;
+    private int amount = 1;
 
     public ItemBuilder() {
-        this.item = new ItemStack(Material.PAPER, 1);
+        this.item = new ItemStack(Material.PAPER, amount);
         this.meta = item.getItemMeta();
     }
 
@@ -47,7 +48,7 @@ public class ItemBuilder {
     }
 
     public ItemBuilder setAmount(int amount) {
-        item.setAmount(amount);
+        this.amount = amount; // item.setAmount dosent work here for some reason
         return this;
     }
 
@@ -58,6 +59,7 @@ public class ItemBuilder {
 
     public ItemStack build() {
         item.setItemMeta(meta);
+        item.setAmount(amount);
         return this.item;
     }
 

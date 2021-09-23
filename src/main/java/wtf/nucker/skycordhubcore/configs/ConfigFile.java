@@ -12,6 +12,7 @@ import java.io.IOException;
  * @author Nucker
  * @project SkyCordHubCore
  * @date 22/09/2021
+ * Class for creating custom config files
  */
 public class ConfigFile {
 

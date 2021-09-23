@@ -23,6 +23,9 @@ import java.util.Set;
  */
 public class DoubleJumpListeners implements Listener {
 
+    /**
+     * Schedule task to check fly cache etc
+     */
     public DoubleJumpListeners() {
         Bukkit.getScheduler().scheduleSyncRepeatingTask(HubCore.getInstance(), () -> {
             for (Player player : Bukkit.getOnlinePlayers()) {

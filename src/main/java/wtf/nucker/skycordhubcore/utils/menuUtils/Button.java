@@ -18,8 +18,12 @@ public abstract class Button {
 
     private final ItemStack item;
     private final UUID id;
-    private int slot = -1;
+    private int slot = -1; // -1 is the default slot unless set. Only used when set
 
+    /**
+     * Creates item
+     * @param item the item the button being created for
+     */
     public Button(ItemStack item) {
         this.id = UUID.randomUUID();
         net.minecraft.server.v1_8_R3.ItemStack craftItem = CraftItemStack.asNMSCopy(item);

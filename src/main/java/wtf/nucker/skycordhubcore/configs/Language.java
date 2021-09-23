@@ -8,12 +8,12 @@ import java.util.List;
  * @author Nucker
  * @project SkyCordHubCore
  * @date 22/09/2021
+ * Enum to access all messages from the config
  */
 public enum Language {
 
     JOIN_MESSAGE("join-message"),
-    JOIN_LOC_SET("join-location-set")
-    ;
+    JOIN_LOC_SET("join-location-set");
 
     private static ConfigFile configFile;
 
@@ -33,6 +33,9 @@ public enum Language {
     }
 
 
+    /**
+     * Sets up the config file. Is ran on the onEnable
+     */
     public static void setup() {
         configFile = new ConfigFile("messages.yml");
     }

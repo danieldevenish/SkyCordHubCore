@@ -23,6 +23,10 @@ public class ArmorConfig extends ConfigFile {
         super("armor.yml");
     }
 
+    /**
+     * Loads armor from config onto player (Gets first in config they have permission for and then returns (and will do no armor if there is none with permission))
+     * @param player The player with the armor being loaded onto
+     */
     public void loadArmor(Player player) {
         for (ConfigurationSection armorSection : this.getArmorSections()) {
             if(player.hasPermission(armorSection.getString("permission"))) {
@@ -41,6 +45,9 @@ public class ArmorConfig extends ConfigFile {
         }
     }
 
+    /**
+     * @return the config sections of all the armor
+     */
     public List<ConfigurationSection> getArmorSections() {
         List<ConfigurationSection> res = new ArrayList<>();
         for (String key : this.getConfig().getConfigurationSection("armors").getKeys(false)) {
@@ -50,6 +57,12 @@ public class ArmorConfig extends ConfigFile {
         return res;
     }
 
+    /**
+     * Util method to get coloured armor easily
+     * @param color The color of the armor
+     * @param type the string type of the armor eg: CHESTPLATE, BOOTS
+     * @return That type of armor with the color (leather)
+     */
     private ItemStack getArmorPiece(Color color, String type) {
         ItemStack item = new ItemStack(Material.valueOf("LEATHER_" + type));
         LeatherArmorMeta meta = (LeatherArmorMeta) item.getItemMeta();
@@ -60,6 +73,11 @@ public class ArmorConfig extends ConfigFile {
     }
 
 
+    /**
+     * Util method to get a bukkit color from a string (for some reason they dont have one in the enum)
+     * @param value The string value
+     * @return the color from string (or black if unknown)
+     */
     private Color getColorFromString(String value) {
         switch (value.toUpperCase()) {
             case "WHITE":

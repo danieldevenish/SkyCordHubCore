@@ -5,6 +5,7 @@ import co.aikar.commands.annotation.CommandAlias;
 import co.aikar.commands.annotation.CommandPermission;
 import co.aikar.commands.annotation.Default;
 import co.aikar.commands.annotation.Description;
+import org.bukkit.Location;
 import org.bukkit.entity.Player;
 import wtf.nucker.skycordhubcore.HubCore;
 import wtf.nucker.skycordhubcore.configs.Language;

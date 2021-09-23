@@ -5,3 +5,4 @@ prefix: HubCore
 authors: [ Nucker ]
 description: Custom HubCore for Skycord
 website: nucker.me
+depend: [PlaceholderAPI]

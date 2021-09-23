@@ -27,6 +27,9 @@ public class PlayerListener implements Listener {
 
     @EventHandler
     public void onPlayerJoin(PlayerJoinEvent event) {
+        // Clear inventory
+        event.getPlayer().getInventory().clear();
+
         // Join location
         Config config = HubCore.getInstance().getConfiguration();
         if(config.isJoinLocationEnabled()) {
@@ -46,6 +49,9 @@ public class PlayerListener implements Listener {
         ItemStack compass =  new ItemStack(Material.COMPASS);
         event.getPlayer().getInventory().setItem(config.getCompassSlot(), compass);
 
+        // Give sandstone
+        event.getPlayer().getInventory().addItem(new ItemStack(Material.SANDSTONE, 64));
+
         // Armor
         HubCore.getInstance().getArmorConfig().loadArmor(event.getPlayer());
     }
@@ -55,7 +61,8 @@ public class PlayerListener implements Listener {
         Config config = HubCore.getInstance().getConfiguration();
         Location blockLoc = event.getBlock().getLocation();
 
-        if(blockLoc.equals(config.getJoinLocation()) || blockLoc.equals(config.getJoinLocation().add(0, 1, 0))) {
+        if(blockLoc.getBlockX() == config.getJoinLocation().getBlockX() && blockLoc.getBlockX() == config.getJoinLocation().getBlockX()) {
+            System.out.println("yes");
             event.setCancelled(true);
             return;
         }
@@ -64,7 +71,9 @@ public class PlayerListener implements Listener {
             event.setCancelled(true);
             return;
         }
-        //event.getPlayer().getInventory().addItem(new ItemStack(Material.SANDSTONE));
+        if (event.getPlayer().getItemInHand().getType().equals(Material.SANDSTONE)) {
+            event.getPlayer().getItemInHand().setAmount(64);
+        }
 
 
         Bukkit.getScheduler().runTaskLater(HubCore.getInstance(), () -> event.getBlock().setType(Material.AIR), 5 * 20 /* 5 seconds in ticks */);

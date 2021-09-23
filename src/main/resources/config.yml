@@ -29,7 +29,7 @@ protection:
   weather-change: true
   hungry: true
 
-compass-slot: 5
+compass-slot: 4
 compass-menu:
   rows: 4
   title: "&0Server Navigation"

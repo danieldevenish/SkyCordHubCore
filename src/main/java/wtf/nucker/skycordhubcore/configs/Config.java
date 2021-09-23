@@ -42,21 +42,21 @@ public class Config {
 
     public Location getJoinLocation() {
         World world = Bukkit.getWorld(config.getString("join-location.location.world"));
-        int x = config.getInt("join-location.location.x");
-        int y = config.getInt("join-location.location.y");
-        int z = config.getInt("join-location.location.z");
-        float yaw = config.getInt("join-location.location.yaw");
-        float pitch = config.getInt("join-location.location.pitch");
+        double x = config.getDouble("join-location.location.x");
+        double y = config.getDouble("join-location.location.y");
+        double z = config.getDouble("join-location.location.z");
+        float yaw = (float) config.getDouble("join-location.location.yaw");
+        float pitch = (float) config.getDouble("join-location.location.pitch");
 
         return new Location(world, x, y, z, yaw, pitch);
     }
 
     public void setJoinLocation(Location location) {
-        config.set("join-location.location.x", (int) location.getX());
-        config.set("join-location.location.y", (int) location.getY());
-        config.set("join-location.location.z", (int) location.getZ());
-        config.set("join-location.location.yaw", (int) location.getYaw());
-        config.set("join-location.location.pitch", (int) location.getPitch());
+        config.set("join-location.location.x", location.getX());
+        config.set("join-location.location.y", location.getY());
+        config.set("join-location.location.z", location.getZ());
+        config.set("join-location.location.yaw", location.getYaw());
+        config.set("join-location.location.pitch", location.getPitch());
         this.save();
     }
 
@@ -80,7 +80,7 @@ public class Config {
             if(section.contains("material")) builder.setType(Material.valueOf(section.getString("material")));
             if(section.contains("name")) builder.setName(config.getString("name"));
             if(section.contains("durability")) builder.setData((short) config.getInt("durability"));
-            if(section.contains("amount")) builder.setAmount(config.getInt("amount"));
+            builder.setAmount(section.getInt("amount"));
             if(section.contains("lore")) builder.setLore(config.getStringList("lore"));
             Button button = new Button(builder.build()) {
                 @Override

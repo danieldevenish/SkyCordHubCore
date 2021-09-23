@@ -1,6 +1,7 @@
 package wtf.nucker.skycordhubcore;
 
 import co.aikar.commands.BukkitCommandManager;
+import org.bukkit.Bukkit;
 import org.bukkit.plugin.PluginManager;
 import org.bukkit.plugin.java.JavaPlugin;
 import wtf.nucker.skycordhubcore.commands.SetJoinLocationCommand;
@@ -28,6 +29,12 @@ public final class HubCore extends JavaPlugin {
     public void onEnable() {
         // Plugin startup logic
         instance = this;
+
+        if(Bukkit.getPluginManager().getPlugin("PlaceholderAPI") == null) {
+            System.out.println("No placeholder api install. Plugin disabling");
+            Bukkit.getPluginManager().disablePlugin(this);
+            return;
+        }
 
         this.config = new Config(this);
         this.armorConfig = new ArmorConfig();
